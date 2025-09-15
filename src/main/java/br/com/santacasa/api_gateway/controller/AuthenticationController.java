@@ -40,6 +40,8 @@ public class AuthenticationController {
 
             var token = tokenService.generateToken((User) auth.getPrincipal());
 
+            System.out.println("O usuário logado é do tipo: "+ (((User) auth.getPrincipal()).getRole().toString()));
+
             return ResponseEntity.ok(new LoginResponseDTO(token));
         }catch (BadCredentialsException e){
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Credenciais inválidas");
@@ -50,10 +52,12 @@ public class AuthenticationController {
 
     @PostMapping("/register")
     public ResponseEntity register(@RequestBody @Valid RegisterDTO data){
-        if(this.repository.findByMatricula(data.matricula()) != null){
-            System.out.println("Matrícula encontrada " + data.matricula());
+    if(this.repository.findByMatricula(data.matricula()) != null){
+            System.out.println("Matrícula ou email já existem");
             return ResponseEntity.badRequest().build();
         }
+
+        System.out.println("Matrícula livre para registrar");
 
         String encryptedPassword = new BCryptPasswordEncoder().encode(data.password());
 

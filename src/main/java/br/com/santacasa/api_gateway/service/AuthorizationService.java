@@ -12,8 +12,9 @@ public class AuthorizationService implements UserDetailsService {
 
     @Autowired
     UserRepository repository;
+
     @Override
-    public UserDetails loadUserByUsername(String matricula) throws UsernameNotFoundException {
-        return repository.findByMatricula(matricula);
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        return repository.findByMatricula(username);
     }
 }
